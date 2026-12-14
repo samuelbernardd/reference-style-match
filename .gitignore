@@ -1,0 +1,10 @@
+# Captures of third-party sites are for private analysis only: never commit them.
+captures/
+verify/
+**/run-log.jsonl
+*.capture/
+node_modules/
+__pycache__/
+.DS_Store
+asset-register.csv
+originality.md
