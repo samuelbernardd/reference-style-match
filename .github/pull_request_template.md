@@ -1,0 +1,4 @@
+- [ ] No third-party website material, fonts or images added (fixtures are original, brands fictional)
+- [ ] No safeguard weakened (or replaced with something at least as strong; explained below)
+- [ ] `python3 tests/run_all.py` passes, with tests for new checks
+- [ ] Commits signed off (`git commit -s`)
