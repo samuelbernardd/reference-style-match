@@ -188,9 +188,27 @@ def t_diff():
     check("diff", "identical: SSIM 1, no regions", d["ssim"] > 0.999 and not d["regions"], d)
     d = json.loads(py(S / "visual_diff.py", TMP / "good.png", TMP / "drift.png", "-o", TMP / "d1", "--json").stdout)
     sh = d["shifts"]
+    # Expected shifts come from the pages themselves (fonts differ between machines, so no hard-coded pixels).
+    from playwright.sync_api import sync_playwright
+    measure = """() => { const y = (q) => Math.round(document.querySelector(q).getBoundingClientRect().top + scrollY);
+                         const b = (q) => Math.round(document.querySelector(q).getBoundingClientRect().bottom + scrollY);
+                         return { h1: y('h1'), p: y('main section p'), work: y('#work'), h2: y('#work h2'), h2b: b('#work h2') }; }"""
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1440, "height": 900})
+        pg.goto(uri("good.html"))
+        A = pg.evaluate(measure)
+        pg.goto(uri("good-drift.html"))
+        B = pg.evaluate(measure)
+        b.close()
+    exp1 = B["p"] - A["p"]                        # headline got shorter → content moves up
+    exp2 = (B["h2"] - A["h2"]) - exp1             # extra padding on #work → moves down further
     deltas = [s["toPx"] - s["fromPx"] for s in sh]
-    check("diff", "two shifts found (-14, +54)", len(sh) == 2 and abs(deltas[0] + 14) <= 3 and abs(deltas[1] - 54) <= 3, sh)
-    check("diff", "shift positions (≈258, ≈554)", len(sh) == 2 and abs(sh[0]["atY"] - 258) <= 12 and abs(sh[1]["atY"] - 554) <= 40, sh)
+    check("diff", f"two shifts found ({exp1:+d}, {exp2:+d})", len(sh) == 2 and abs(deltas[0] - exp1) <= 3 and abs(deltas[1] - exp2) <= 3, (sh, exp1, exp2))
+    # Each shift must start at the element that changed: inside/just after the shorter headline, and inside #work
+    # (whose padding grew) no later than its heading.
+    check("diff", "shift positions: headline, then #work section",
+          len(sh) == 2 and A["h1"] <= sh[0]["atY"] <= A["p"] + 4 and A["work"] - 4 <= sh[1]["atY"] <= A["h2b"] + 4, (sh, A))
     cats = [r["category"] for r in d["regions"]]
     check("diff", "headline → typography", "typography" in cats, cats)
     check("diff", "button → colour", any(r["category"] == "colour" and r["box"][1] > 1200 for r in d["regions"]), d["regions"])
