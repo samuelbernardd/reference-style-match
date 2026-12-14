@@ -1,0 +1,33 @@
+{
+  "_note": "Starting CANDIDATES to measure with font_match.py, not verified equivalents. All candidates are on Google Fonts (mostly SIL Open Font License; confirm the licence on each font's page). Commercial names are trademarks of their owners.",
+  "classes": {
+    "neo-grotesque": ["Inter", "Inter Tight", "Archivo", "Schibsted Grotesk", "Hanken Grotesk", "Public Sans", "Geist"],
+    "grotesque": ["Schibsted Grotesk", "Bricolage Grotesque", "Familjen Grotesk", "Darker Grotesque", "Hanken Grotesk"],
+    "geometric-sans": ["Jost", "Outfit", "DM Sans", "Plus Jakarta Sans", "Urbanist", "Montserrat", "Lexend"],
+    "humanist-sans": ["Source Sans 3", "Fira Sans", "Nunito Sans", "Open Sans", "Figtree", "Mulish"],
+    "rounded-sans": ["Nunito", "Quicksand", "Varela Round", "M PLUS Rounded 1c"],
+    "condensed-display": ["Anton", "Oswald", "Bebas Neue", "Barlow Condensed", "Antonio", "Big Shoulders Display"],
+    "transitional-serif": ["Source Serif 4", "Newsreader", "Libre Baskerville", "Crimson Pro", "Literata", "Spectral"],
+    "garalde-serif": ["EB Garamond", "Cormorant Garamond", "Libre Caslon Text", "Crimson Text", "Sorts Mill Goudy"],
+    "didone-serif": ["Bodoni Moda", "Playfair Display", "Libre Bodoni", "Prata", "DM Serif Display"],
+    "soft-display-serif": ["Fraunces", "Young Serif", "Gloock", "Instrument Serif", "Newsreader"],
+    "slab-serif": ["Roboto Slab", "Zilla Slab", "Arvo", "Bitter", "Aleo"],
+    "monospace": ["JetBrains Mono", "IBM Plex Mono", "DM Mono", "Space Mono", "Geist Mono", "Fira Code"],
+    "script": ["Pinyon Script", "Great Vibes", "Allura", "Parisienne"]
+  },
+  "commercial": {
+    "Helvetica": "neo-grotesque", "Helvetica Neue": "neo-grotesque", "Neue Haas Grotesk": "neo-grotesque", "Neue Haas Unica": "neo-grotesque",
+    "Graphik": "neo-grotesque", "Söhne": "neo-grotesque", "GT America": "neo-grotesque", "Suisse Int'l": "neo-grotesque", "Aktiv Grotesk": "neo-grotesque",
+    "Neue Montreal": "neo-grotesque", "SF Pro": "neo-grotesque", "Akzidenz-Grotesk": "grotesque", "Founders Grotesk": "grotesque", "Monument Grotesk": "grotesque",
+    "Futura": "geometric-sans", "Circular": "geometric-sans", "Gotham": "geometric-sans", "Avenir": "geometric-sans", "Brandon Grotesque": "geometric-sans",
+    "Proxima Nova": "geometric-sans", "Gilroy": "geometric-sans", "Euclid Circular": "geometric-sans", "Sofia Pro": "geometric-sans", "Apercu": "geometric-sans",
+    "Frutiger": "humanist-sans", "Myriad": "humanist-sans", "Gill Sans": "humanist-sans", "FF Meta": "humanist-sans", "Calibre": "humanist-sans",
+    "Druk": "condensed-display", "Knockout": "condensed-display", "Tungsten": "condensed-display", "Trade Gothic Condensed": "condensed-display",
+    "Tiempos": "transitional-serif", "Lyon": "transitional-serif", "Publico": "transitional-serif", "Times New Roman": "transitional-serif", "Baskerville": "transitional-serif",
+    "Adobe Garamond": "garalde-serif", "Garamond Premier": "garalde-serif", "Caslon": "garalde-serif", "Sabon": "garalde-serif", "Bembo": "garalde-serif",
+    "Didot": "didone-serif", "Bodoni": "didone-serif", "Canela": "didone-serif", "Ogg": "soft-display-serif", "GT Sectra": "soft-display-serif",
+    "Recoleta": "soft-display-serif", "Cooper": "soft-display-serif", "GT Super": "soft-display-serif", "Rockwell": "slab-serif", "Clarendon": "slab-serif",
+    "GT Alpina": "transitional-serif", "Editorial New": "didone-serif", "PP Editorial New": "didone-serif", "Neue Machina": "geometric-sans",
+    "SF Mono": "monospace", "Operator Mono": "monospace", "GT America Mono": "monospace", "Berkeley Mono": "monospace"
+  }
+}

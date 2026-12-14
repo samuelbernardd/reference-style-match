@@ -1,0 +1,15 @@
+/* Fixture: an original "reference" stylesheet with distinctive naming and animation. */
+*{box-sizing:border-box} body{margin:0;background:#efe9df;color:#201d18;font:17px/1.6 Georgia,serif}
+.kv-masthead{display:flex;justify-content:space-between;align-items:baseline;padding:22px 48px;border-bottom:1px solid #201d18;letter-spacing:.14em;text-transform:uppercase;font:12px/1 system-ui}
+.kv-hero__stack{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end;padding:140px 48px 96px;min-height:88vh}
+.kv-hero__title{font-size:96px;line-height:.92;letter-spacing:-.035em;font-weight:400;margin:0;animation:kvRise 1.1s cubic-bezier(.19,1,.22,1) both}
+.kv-hero__plate{aspect-ratio:4/5;background:#b9a98c;transform:rotate(-2.5deg);animation:kvFloat 9s ease-in-out infinite alternate;box-shadow:24px 24px 0 #201d18}
+.kv-grid--offset{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:120px 48px}
+.kv-grid--offset > .kv-tile:nth-child(odd){grid-column:span 5;margin-top:120px}
+.kv-grid--offset > .kv-tile:nth-child(even){grid-column:7 / span 6}
+.kv-tile__media{aspect-ratio:3/4;background:#cfc3ad;transition:transform 1.2s cubic-bezier(.19,1,.22,1),filter .8s ease}
+.kv-tile:hover .kv-tile__media{transform:scale(.97);filter:saturate(.6)}
+.kv-marquee__track{display:flex;gap:64px;white-space:nowrap;font-size:64px;font-style:italic;animation:kvSlide 30s linear infinite;padding:48px 0;border-top:1px solid #201d18;border-bottom:1px solid #201d18}
+@keyframes kvRise{0%{opacity:0;transform:translateY(60px) skewY(4deg)}100%{opacity:1;transform:none}}
+@keyframes kvFloat{0%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-14px)}100%{transform:rotate(-3.5deg) translateY(6px)}}
+@keyframes kvSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbour Goods</title>
+<style>
+:root{--bg:#eef0ec;--ink:#14242c;--muted:#56656b;--accent:#a6512e;--space:clamp(64px,10vw,128px)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,serif}
+.top{display:flex;gap:32px;align-items:center;padding:20px clamp(20px,5vw,64px)} .top b{margin-right:auto}
+.lede{max-width:46rem;margin:0 auto;padding:var(--space) 24px;text-align:center}
+.lede h1{font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.04;margin:0 0 20px}
+.lede p{color:var(--muted)}
+.rail{display:flex;gap:20px;overflow-x:auto;padding:0 clamp(20px,5vw,64px) var(--space);scroll-snap-type:x mandatory}
+.rail figure{flex:0 0 min(78vw,360px);margin:0;scroll-snap-align:start}
+.rail figure div{aspect-ratio:1/1;background:#c9d2cf;border-radius:2px}
+.notes{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding:var(--space) clamp(20px,5vw,64px);border-top:1px solid #c9d2cf}
+@media (prefers-reduced-motion:no-preference){.rail figure div{transition:opacity .4s ease}.rail figure:hover div{opacity:.85}}
+</style></head><body>
+<header class="top"><b>Harbour Goods</b><a href="#">Shop</a><a href="#">Story</a><a href="#">Stockists</a></header>
+<main>
+<section class="lede"><h1>Useful things for coastal homes</h1><p>Rope, timber and stoneware from makers around Lyttelton Harbour.</p></section>
+<section class="rail"><figure><div></div><figcaption>Rope basket</figcaption></figure><figure><div></div><figcaption>Totara board</figcaption></figure><figure><div></div><figcaption>Salt jar</figcaption></figure><figure><div></div><figcaption>Mooring hook</figcaption></figure></section>
+<section class="notes"><h2>Made slowly</h2><p>Each piece comes from someone we have met, in a workshop we have visited.</p></section>
+</main></body></html>

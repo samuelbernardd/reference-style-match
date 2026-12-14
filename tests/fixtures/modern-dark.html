@@ -1,0 +1,24 @@
+<!doctype html><html data-theme="dark"><head>
+<link rel="stylesheet" href="theme.css">
+<style>
+[data-theme=dark]{--bg:oklch(0.18 0.02 260);--ink:oklch(0.96 0 0);--accent:color-mix(in srgb,#22d3ee 80%,white)}
+html{background:var(--bg)} body{margin:0;color:var(--ink);font:16px/1.6 system-ui}
+.hero{min-height:600px;background:linear-gradient(135deg,#0f172a,#7c3aed);color:white;padding:120px 48px}
+.hero h1{font-size:clamp(48px,6vw,88px);letter-spacing:-0.04em;line-height:1;text-transform:uppercase}
+.cta{background:transparent;border:1px solid rgb(255 255 255 / 0.4);color:#fff;border-radius:999px;padding:14px 28px;transition:background .3s cubic-bezier(.2,.8,.2,1)}
+.cta:hover{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1200px;margin:0 auto;padding:96px 24px}
+.cookie{position:fixed;bottom:0;left:0;right:0;background:#ffeb3b;color:#000;padding:20px;font-family:Arial}
+p span{color:var(--accent)}
+</style></head><body>
+<nav style="position:sticky;top:0;padding:16px 24px;font-size:13px;letter-spacing:.1em">SHOP · ABOUT</nav>
+<section class="hero"><h1>Build <span>faster</span></h1><button class="cta">Get started</button></section>
+<div class="grid">
+ <div class="card"><h3>One</h3><p>Body copy <span>accent</span> text that runs long enough to count.</p></div>
+ <div class="card"><h3>Two</h3><p>Body copy text that runs long enough to count here.</p></div>
+ <my-widget></my-widget>
+</div>
+<div class="cookie">We use cookies to improve your experience. Accept all cookies to continue browsing this website.</div>
+<script>
+customElements.define('my-widget',class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<style>b{color:#ff0055;font-size:40px}</style><b>Shadow price $99</b>'}})
+</script></body></html>

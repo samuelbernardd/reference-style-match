@@ -1,0 +1,40 @@
+/* Design tokens: single source of truth. Values from the Style Spec; note provenance in comments. */
+:root {
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;          /* alt. for <original> [measured match] */
+  --font-body: "Inter", system-ui, sans-serif;
+  --text-body: 1.0625rem;                               /* 17px */
+  --ratio: 1.5;                                         /* [measured] scale */
+  --text-h1: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --leading-tight: 1.05;
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+  --tracking-caps: 0.12em;
+
+  /* Colour: roles, not names */
+  --bg: #fafaf7;
+  --surface: #f0ede6;
+  --ink: #1d1d1b;
+  --ink-muted: #5c5a55;                                 /* ≥ 4.5:1 on --bg */
+  --accent: #b4442a;                                    /* ≈2% of surface: CTAs only */
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);
+
+  /* Space (base 8) */
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem; --space-6: 3rem; --space-8: 4rem;
+  --section: clamp(4rem, 2rem + 8vw, 8rem);
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* Shape */
+  --radius: 0;
+  --stroke: 1px;
+  --shadow: none;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);            /* [observed] */
+  --dur-1: 200ms; --dur-2: 400ms; --dur-3: 700ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}
